@@ -13,6 +13,6 @@
     "allow-drag-images-out",
     "allow-open-search-window",
     "allow-quit-for-update",
-    "allow-workspace-windows"
+    "allow-workspace-windows", "allow-sticky-images"
   ]
 }

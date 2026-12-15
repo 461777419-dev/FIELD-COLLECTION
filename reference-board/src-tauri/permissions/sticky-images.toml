@@ -1,0 +1,9 @@
+[[permission]]
+identifier = "allow-sticky-images"
+description = "Create local desktop reference images and capture a user-selected screen area."
+commands.allow = ["open_sticky_image", "capture_sticky_image"]
+
+[[permission]]
+identifier = "allow-sticky-controls"
+description = "Move, resize and close only a floating reference image window."
+commands.allow = ["sticky_action"]

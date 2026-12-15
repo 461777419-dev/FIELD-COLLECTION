@@ -161,6 +161,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
             data-bp-ui-floating-shell="" className={`absolute top-1/2 -translate-y-1/2 z-20 flex flex-col items-center gap-1.5 rounded-[18px] border border-[var(--ui-border)] px-2 py-3 ${positionClasses}`}
         >
             <div className="flex flex-col items-center gap-2 flex-grow">
+                <div id="atlas-sticky-tools-host" />
                 <ToolGroupButton activeTool={activeTool} setActiveTool={setActiveTool} tools={[{id:'select',label:'框选',icon:<BpIcon name="tool.select" size={24}/>},{id:'lasso',label:'套索选区',icon:<BpIcon name="tool.lasso" size={24}/>}]} groupLabel="选择工具" groupIcon={<BpIcon name="tool.select" size={24}/>} position={position}/>
                  {mainTools.map(tool => (
                     <ToolButton key={tool.id} label={tool.label} icon={tool.icon} isActive={activeTool === tool.id} onClick={() => setActiveTool(tool.id)} />

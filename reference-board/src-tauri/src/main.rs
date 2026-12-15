@@ -10,6 +10,7 @@ use std::sync::Mutex;
 use std::time::Duration;
 use std::time::{SystemTime, UNIX_EPOCH};
 use tauri::Manager;
+mod sticky;
 
 struct Backend(Mutex<Child>);
 struct LibraryPath(PathBuf);
@@ -145,7 +146,7 @@ fn main() {
         }
     }));
     tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![drag_images_out, open_search_window, open_workspace_window, close_workspace_window, quit_for_update])
+        .invoke_handler(tauri::generate_handler![sticky::open_sticky_image, sticky::capture_sticky_image, sticky::sticky_action, drag_images_out, open_search_window, open_workspace_window, close_workspace_window, quit_for_update])
         .setup(|app| {
             let listener = TcpListener::bind("127.0.0.1:0")?;
             let port = listener.local_addr()?.port();

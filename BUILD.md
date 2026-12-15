@@ -1,14 +1,14 @@
-# 图集 v1.0.5 源码与构建
+# 图集 v1.0.6 源码与构建
 
-Windows x64 安装包：`Field-Collection_1.0.5_x64-setup.exe`。
+Windows x64 安装包：`Field-Collection_1.0.6_x64-setup.exe`。
 
-安装包 SHA256：`1b0f6851bfdf4d1799a6ff7e43b8755e89e4750106ee9c0b1ab04d7e445cdeec`。
+安装包 SHA256：`56a5a1aff0f3b9e3be29760545b794bde2f564e31a7fed10f153d7d89c680613`。
 
 ## 目录
 
 - `reference-board/`：图集界面、本地 Node 服务、Tauri 桌面壳与自动更新。
 - `artflow-integrated/`：整合画板 React / TypeScript 源码。
-- `CHANGELOG-1.0.5.md`：本版更新说明。
+- `CHANGELOG-1.0.6.md`：本版更新说明。
 
 ## 构建
 
@@ -25,7 +25,7 @@ npm ci
 npm run build:win
 ```
 
-安装包默认位于 `reference-board/src-tauri/target/release/bundle/nsis/图集_1.0.5_x64-setup.exe`。发布时使用英文文件名，改名不改变内容。GitHub 标签 v1.0.5 与本版源码对应；旧版本保留。构建元数据和依赖工具可能变化，不承诺重建 EXE 字节级一致。
+安装包默认位于 `reference-board/src-tauri/target/release/bundle/nsis/图集_1.0.6_x64-setup.exe`。发布时使用英文文件名，改名不改变内容。GitHub 标签 v1.0.6 与本版源码对应；旧版本保留。构建元数据和依赖工具可能变化，不承诺重建 EXE 字节级一致。
 
 开发预览：先构建画板，再在 `reference-board/` 运行 `npm start`。桌面开发使用 `npm run desktop`。
 
@@ -40,3 +40,5 @@ PPT／PPTX 转换需要本机安装 Microsoft PowerPoint，单份上限 512MB、
 源码不包含真实 API Key、用户图库、运行时依赖及私钥。前端环境变量会进入浏览器构建，正式版通过图集设置在运行时配置 API。
 
 预览功能检查和隔离测试不替代真实用户环境中的覆盖升级验收。
+
+悬浮截图入口位于画板左侧工具栏，截图与桌面置顶仅桌面版可用。本版桌面交互（连续截图、取消后重试、拖动缩放）的完整人工验收尚未完成。

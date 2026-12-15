@@ -1,0 +1,1 @@
+{"identifier":"sticky-window","windows":["sticky-*"],"remote":{"urls":["http://127.0.0.1:*"]},"permissions":["core:default","allow-sticky-controls"]}

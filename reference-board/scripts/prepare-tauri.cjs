@@ -9,6 +9,7 @@ fs.mkdirSync(runtime, { recursive: true });
 const frontend = path.join(root, 'src-tauri', 'frontend');
 fs.mkdirSync(frontend, { recursive: true });
 const files = [
+  'sticky-image.html', 'sticky-image.js', 'sticky-image.css', 'screen-capture.ps1',
   'ppt-import.js', 'ppt-export.ps1',
   'board-history.js',
   'server.js', 'app-updater.js', 'update-install-helper.ps1', 'update-config.json', 'update-ui.js', 'pinterest-search.js', 'ai-providers.js', 'shared-ai.js', 'media-preview.js',

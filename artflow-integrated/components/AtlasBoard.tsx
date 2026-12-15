@@ -11,6 +11,7 @@ import {mergeAtlasSync} from '../utils/atlas-sync';
 import {createCanvasNavigatorModel,fitCanvasViewport} from '../utils/canvasNavigator';
 import {AtlasSelectionTools} from './AtlasSelectionTools';
 import {BoardProductivity} from './BoardProductivity';
+import {StickyImageTools} from './StickyImageTools';
 
 interface Props {
   dirty:boolean; boards: Board[]; activeBoardId:string; elements:Element[]; selectedIds:string[];
@@ -260,6 +261,7 @@ export function AtlasBoard(props:Props) {
   };
   const actions = <div className="doro-actions" role="toolbar" aria-label="图集画板操作">
       <BoardProductivity onExportPng={()=>void exportImage()} boards={props.boards} activeBoardId={props.activeBoardId} selectedIds={props.selectedIds} setBoards={props.setBoards} setActiveBoardId={props.setActiveBoardId} setSelectedIds={props.setSelectedIds} viewportStore={props.viewportStore} disabled={!ready||busy||suspended}/>
+
       <AtlasSelectionTools elements={props.elements} selectedIds={props.selectedIds} activeBoardId={props.activeBoardId} setSelectedIds={props.setSelectedIds} onRevealSelection={props.onRevealSelection} ready={ready} suspended={suspended}/>
       {syncError&&<button onClick={()=>void autoSyncRef.current()}>重试同步</button>}
       <span className="doro-save-state" role="status" title={status}>{props.dirty ? '未保存 · '+status : status}</span>
@@ -271,6 +273,7 @@ export function AtlasBoard(props:Props) {
   const host = window.parent !== window ? window.parent.document.getElementById('boardActionsHost') : null;
   return <>
     {host ? createPortal(actions,host) : actions}
+    <StickyImageTools boardId={props.activeBoardId} elements={props.elements} selectedIds={props.selectedIds} setBoards={props.setBoards} disabled={!ready||busy||suspended}/>
     {ready && !props.elements.length && <div className="doro-empty">
       <img src="/assets/doro/board-icon.png" alt="Doro 拿着画笔与画板"/>
       <span className="doro-eyebrow">DORO'S LITTLE STUDIO</span>
